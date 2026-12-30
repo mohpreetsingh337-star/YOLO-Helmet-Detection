@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YOLO Helmet Detection System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+
+    <nav class="navbar">
+
+        <div class="logo">
+             YOLO Helmet Detection
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#upload">Upload</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+    </nav>
+
+
+    <div class="container">
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <h1>AI Powered Helmet Detection</h1>
+
+            <p class="subtitle">
+                Upload a motorcycle image and let
+                <strong>YOLO11</strong> detect helmet usage instantly.
+            </p>
+
+        </section>
+
+
+        <!-- Upload -->
+
+        <section class="upload-form" id="upload">
+
+            <form action="/predict" method="POST" enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">
+                        📂
+                    </div>
+
+                    <h2>Select an Image</h2>
+
+                    <p>
+                        JPG, PNG or JPEG
+                    </p>
+
+                    <input type="file"
+                        name="image"
+                        accept="image/*"
+                        required>
+
+                </div>
+
+                <button type="submit">
+                    🚀 Detect Helmet
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% if result_image %}
+
+        <!-- Images -->
+
+        <section class="images" id="results">
+
+            <div class="card">
+
+                <h2>📷 Uploaded Image</h2>
+
+                <img src="{{ url_for('static', filename=uploaded_image) }}"
+                    alt="Uploaded Image">
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>🪖 Detection Result</h2>
+
+                <img src="{{ url_for('static', filename=result_image) }}"
+                    alt="Detection Result">
+
+            </div>
+
+        </section>
+
+
+        <!-- Detection Summary -->
+
+        <section class="stats">
+
+            <h2>📊 Detection Summary</h2>
+
+            <table>
+
+                {% for key, value in prediction.items() %}
+
+                <tr>
+
+                    <td>{{ key.replace("_"," ").title() }}</td>
+
+                    <td>{{ value }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- About -->
+
+        <section class="about" id="about">
+
+            <h2>About This Project</h2>
+
+            <p>
+
+                This web application uses the
+                <strong>YOLO11 Deep Learning Model</strong>
+                to detect whether motorcycle riders and passengers
+                are wearing helmets.
+
+            </p>
+
+            <div class="features">
+
+                <div class="feature-card">
+
+                    <h3>🤖 AI Model</h3>
+
+                    <p>YOLO11 Object Detection</p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>🐍 Backend</h3>
+
+                    <p>Python Flask</p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>📸 Image Processing</h3>
+
+                    <p>OpenCV</p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>⚡ Detection</h3>
+
+                    <p>Real-Time Prediction</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>YOLO Helmet Detection System</h3>
+
+        <p>
+            Powered by YOLO11 • Flask • OpenCV • Python
+        </p>
+
+        <p class="copyright">
+
+            © 2026 Mohpreet Singh
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+﻿.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.env
+.vscode/
+static/uploads/*
+static/results/*
+*.log
+.DS_Store
+Thumbs.db
+
+/archive (1)/
