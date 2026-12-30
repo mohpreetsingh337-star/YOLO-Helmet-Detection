@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Real-Time Helmet Detection using YOLO11n
 
 **Developed By:** Mohpreet Singh
@@ -89,3 +90,6 @@ pip install -r requirements.txt
 ---
 
 **Thank you for reviewing this project.**
+=======
+# YOLO-Helmet-Detection
+>>>>>>> cb9fd7dfa7df0a1a2ffee76dcfd0a328e4dd22a9
